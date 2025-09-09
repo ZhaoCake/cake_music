@@ -1,0 +1,42 @@
+# Haskell
+dist-newstyle/
+dist/
+cabal-dev
+*.o
+*.hi
+*.chi
+*.chi
+*.dyn_o
+*.dyn_hi
+.hpc
+.hsenv
+.cabal-sandbox/
+cabal.sandbox.config
+*.prof
+*.aux
+*.hp
+*.eventlog
+.stack-work/
+cabal.project.local
+.HTF/
+.ghc.environment.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated audio files
+*.wav
+*.mid
+*.midi
+
+# Temporary files
+tmp/
+temp/

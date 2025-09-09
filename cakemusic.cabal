@@ -1,0 +1,68 @@
+cabal-version: 3.0
+
+name: cakemusic
+version: 0.1.0.0
+synopsis: A Haskell DSL for music composition and audio generation
+description: CakeMusic is a domain-specific language for creating music through text-based notation. It supports multiple timbres, custom sound samples, and generates high-quality audio output.
+homepage: https://github.com/yourusername/cakemusic
+bug-reports: https://github.com/yourusername/cakemusic/issues
+license: MIT
+license-file: LICENSE
+author: Your Name
+maintainer: your.email@example.com
+copyright: 2025 Your Name
+category: Music, Sound
+build-type: Simple
+extra-source-files: README.md, CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import: warnings
+    exposed-modules:
+        CakeMusic
+        CakeMusic.Core
+        CakeMusic.Parser
+        CakeMusic.Synthesis
+        CakeMusic.Timbre
+        CakeMusic.Export
+        CakeMusic.Samples
+    build-depends:
+        base ^>=4.18.3.0,
+        containers,
+        parsec,
+        vector,
+        bytestring,
+        directory,
+        filepath,
+        random,
+        transformers,
+        mtl,
+        array,
+        time,
+        binary
+    hs-source-dirs: src
+    default-language: Haskell2010
+
+executable cakemusic-exe
+    import: warnings
+    main-is: Main.hs
+    build-depends:
+        base ^>=4.18.3.0,
+        cakemusic,
+        optparse-applicative
+    hs-source-dirs: app
+    default-language: Haskell2010
+
+test-suite cakemusic-test
+    import: warnings
+    default-language: Haskell2010
+    type: exitcode-stdio-1.0
+    hs-source-dirs: test
+    main-is: Spec.hs
+    build-depends:
+        base ^>=4.18.3.0,
+        cakemusic,
+        hspec,
+        QuickCheck
