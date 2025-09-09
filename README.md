@@ -4,7 +4,7 @@
 
 CakeMusic 是一个自娱自乐（bushi）的音乐合成工具，通过简洁的文本语法创作音乐并生成低质量音频文件。
 
-> 以下内容大体由AI辅助生成，可能不完全准确，请以实际代码为准。
+> 以下内容大体由AI辅助生成，可能不完全准确，请以实际代码为准。相当不成熟，不过可以勉强用用了，考研期间，有空再继续。
 
 ## ✨ 特色功能
 
@@ -43,6 +43,45 @@ tempo(120) [
 
 ```bash
 cakemusic-exe -i song.cake -o output.wav
+```
+
+```bash
+PS D:\WorkSpace\cakemusic> cabal run cakemusic-exe -- --help
+Build profile: -w ghc-9.6.7 -O1
+In order, the following will be built (use -v for more details):
+ - cakemusic-0.1.0.0 (lib) (configuration changed)
+ - cakemusic-0.1.0.0 (exe:cakemusic-exe) (dependency rebuilt)
+Configuring library for cakemusic-0.1.0.0...
+Preprocessing library for cakemusic-0.1.0.0...
+Building library for cakemusic-0.1.0.0...
+Preprocessing executable 'cakemusic-exe' for cakemusic-0.1.0.0...
+Building executable 'cakemusic-exe' for cakemusic-0.1.0.0...
+cakemusic - A Haskell DSL for music composition
+
+Usage: cakemusic-exe (-i|--input FILE) (-o|--output FILE) [-f|--format FORMAT]
+
+  Compile CakeMusic notation to audio
+
+Available options:
+  -i,--input FILE          Input music file
+  -o,--output FILE         Output audio file
+  -f,--format FORMAT       Output format (wav, midi)
+  -h,--help                Show this help text
+```
+
+```bash
+PS D:\WorkSpace\cakemusic> cabal run cakemusic-exe -- -i examples/dongfanghong.cake -o dongfanghong.wav 
+Build profile: -w ghc-9.6.7 -O1
+In order, the following will be built (use -v for more details):
+ - cakemusic-0.1.0.0 (lib) (file README.md changed)
+ - cakemusic-0.1.0.0 (exe:cakemusic-exe) (dependency rebuilt)
+Preprocessing library for cakemusic-0.1.0.0...
+Building library for cakemusic-0.1.0.0...
+Preprocessing executable 'cakemusic-exe' for cakemusic-0.1.0.0...
+Building executable 'cakemusic-exe' for cakemusic-0.1.0.0...
+Successfully parsed music from examples/dongfanghong.cake
+Rendering to WAV: dongfanghong.wav
+Done!
 ```
 
 就这么简单！🎉

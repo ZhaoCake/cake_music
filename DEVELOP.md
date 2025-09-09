@@ -179,16 +179,6 @@ cabal haddock
    > parseMusic "C4/4"
    ```
 
-### 性能分析
-
-启用性能分析：
-
-```bash
-cabal configure --enable-profiling
-cabal build
-cabal run cakemusic-exe -- +RTS -p -RTS -i input.cake -o output.wav
-```
-
 ## 扩展开发
 
 ### 添加新的音符类型
